@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" id="theme-color" content="#f6f5f1" />
+    <meta name="theme-color" id="theme-color" content="#161310" />
     <script>
       (function () {
         var t = null;
@@ -12,7 +12,7 @@
           t = localStorage.getItem('sr-theme');
         } catch (e) {}
         if (t !== 'light' && t !== 'dark') {
-          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          t = 'dark';
         }
         document.documentElement.setAttribute('data-theme', t);
         document.documentElement.classList.add('js');
