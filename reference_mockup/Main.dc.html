@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Saiyam Rajput – Portfolio</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#E8ECF2;text-decoration:none}a:hover{color:#A8D8F8}
+nav,section,footer{position:relative;z-index:1}
+@keyframes rise{from{opacity:0;translate:0 48px}}
+@keyframes type{from{max-width:0}to{max-width:30ch}}
+@keyframes shimmer{to{background-position:200% center}}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(90px,60px) scale(1.2)}}
+@keyframes float{50%{transform:translateY(-22px)}}
+@keyframes dash{to{stroke-dashoffset:-240}}
+@keyframes pulse{50%{transform:scale(1.22)}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes shift{50%{background-position:100% 50%}}
+.blob{position:absolute;width:560px;height:560px;border-radius:50%;filter:blur(120px);opacity:.38;z-index:0;animation:drift 14s ease-in-out infinite}
+.grid{position:absolute;left:0;right:0;top:0;height:900px;z-index:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
+nav{animation:rise .8s both}
+section:nth-of-type(1)>div:first-child>div:first-child{overflow:hidden;white-space:nowrap;width:fit-content;animation:type 2s steps(30) .3s both}
+h1{background:linear-gradient(100deg,#FFFFFF 15%,#A8D8F8 45%,#9B8CFF 70%,#FFFFFF 95%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1s .5s both,shimmer 7s linear infinite}
+section:nth-of-type(1) p{animation:rise 1s .8s both}
+section:nth-of-type(1) p+div{animation:rise 1s 1s both}
+section:nth-of-type(1) svg{animation:float 7s ease-in-out infinite;filter:drop-shadow(0 0 40px rgba(155,140,255,.35))}
+svg circle:nth-child(1){animation:dash 24s linear infinite}
+svg circle:nth-child(n+6){transform-box:fill-box;transform-origin:center;animation:pulse 3.2s ease-in-out infinite}
+svg circle:nth-child(8){animation-delay:.5s}svg circle:nth-child(10){animation-delay:1s}svg circle:nth-child(12){animation-delay:1.5s}svg circle:nth-child(14){animation-delay:2s}
+section:nth-of-type(2)>div{animation:rise .9s both}
+section:nth-of-type(2)>div:nth-child(2){animation-delay:.15s}section:nth-of-type(2)>div:nth-child(3){animation-delay:.3s}section:nth-of-type(2)>div:nth-child(4){animation-delay:.45s}
+.track{display:inline-block;animation:mq 30s linear infinite}
+#work article,#about>div{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+#work article:hover,#about>div:hover{transform:translateY(-12px) rotate(-.6deg);box-shadow:0 36px 90px rgba(100,160,255,.28)}
+#work article:not(:nth-of-type(2)),#about>div{background:rgba(18,25,34,.55)!important;backdrop-filter:blur(18px);border-color:rgba(168,216,248,.2)!important}
+@supports (animation-timeline:view()){#work article,#about>div{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}
+#skills span{display:inline-block;transition:background .3s,color .3s;animation:bob 4s ease-in-out infinite}
+#skills span:nth-child(3n){animation-delay:.6s}#skills span:nth-child(3n+1){animation-delay:1.3s}#skills span:nth-child(3n+2){animation-delay:2s}
+#skills span:hover{background:#A8D8F8;color:#0A0E13}
+a[href^="#"]{transition:transform .3s,box-shadow .3s}
+section:nth-of-type(1) a:hover{transform:translateY(-4px);box-shadow:0 14px 40px rgba(58,130,196,.5);color:inherit}
+#contact{background:linear-gradient(120deg,#9B8CFF,#A8D8F8,#9B8CFF,#A8D8F8)!important;background-size:300% 300%;animation:shift 10s ease infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="background:#0A0E13;color:#E8ECF2;font-family:Inter,sans-serif;max-width:1440px;margin:0 auto;box-sizing:border-box;overflow:hidden;position:relative">
+<div class="grid"></div>
+<div class="blob" style="top:-120px;right:-80px;background:#3A82C4"></div>
+<div class="blob" style="top:520px;left:-200px;background:#9B8CFF;animation-delay:-6s"></div>
+<div class="blob" style="top:1500px;right:-160px;background:#2B52C9;animation-delay:-3s"></div>
+
+<nav style="display:flex;align-items:center;justify-content:space-between;padding:28px 80px">
+<div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px">SR<span style="color:{{accent}}">.</span></div>
+<div style="display:flex;gap:40px;font-size:15px;color:#A9B3C1">
+<a href="#work">Work</a><a href="#about">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+</div>
+<a href="#contact" style="padding:12px 24px;border:1px solid {{accent}};border-radius:999px;color:{{accent}};font-size:14px;font-weight:500">Hire me</a>
+</nav>
+
+<section style="display:flex;align-items:center;justify-content:space-between;padding:70px 80px 110px;gap:40px;position:relative">
+<div style="flex:1;max-width:700px;display:flex;flex-direction:column;gap:28px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:{{accent}};letter-spacing:0.08em">FULL STACK + AI ENGINEER</div>
+<h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:104px;line-height:0.95;font-weight:700;letter-spacing:-0.03em">Saiyam<br>Rajput<span style="color:{{accent}}">.</span></h1>
+<p style="margin:0;font-size:20px;line-height:1.6;color:#A9B3C1;max-width:560px">I build MERN products and wire real machine learning and LLMs into them: resume scoring, RAG career coaches, and farming assistants.</p>
+<div style="display:flex;gap:16px">
+<a href="#work" style="padding:16px 32px;background:linear-gradient(90deg,#2B52C9,#3A82C4);color:#FFFFFF;border-radius:999px;font-weight:500">View projects</a>
+<a href="#contact" style="padding:16px 32px;border:1px solid #2A3340;border-radius:999px">Download resume</a>
+</div>
+</div>
+<div style="width:460px;height:460px;position:relative;flex-shrink:0">
+<svg viewBox="0 0 460 460" width="460" height="460" role="img" aria-label="Orbiting tech stack rings">
+<circle cx="230" cy="230" r="210" fill="none" stroke="#2A3340" stroke-dasharray="4 8"></circle>
+<circle cx="230" cy="230" r="150" fill="none" stroke="#2A3340"></circle>
+<circle cx="230" cy="230" r="90" fill="#121922" stroke="{{accent}}" stroke-width="2"></circle>
+<text x="230" y="222" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="30" fill="#E8ECF2">MERN</text>
+<text x="230" y="254" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="30" fill="{{violet}}">+ AI</text>
+<circle cx="230" cy="20" r="26" fill="#121922" stroke="{{violet}}"></circle><text x="230" y="25" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="#E8ECF2">RAG</text>
+<circle cx="412" cy="335" r="26" fill="#121922" stroke="{{accent}}"></circle><text x="412" y="340" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="#E8ECF2">BERT</text>
+<circle cx="48" cy="335" r="26" fill="#121922" stroke="{{violet}}"></circle><text x="48" y="340" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="#E8ECF2">React</text>
+<circle cx="350" cy="100" r="22" fill="#121922" stroke="{{accent}}"></circle><text x="350" y="105" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#E8ECF2">Node</text>
+<circle cx="110" cy="100" r="22" fill="#121922" stroke="{{accent}}"></circle><text x="110" y="105" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#E8ECF2">Mongo</text>
+</svg>
+</div>
+</section>
+
+<section style="display:flex;gap:0;margin:0 80px;border-top:1px solid #1E2733;border-bottom:1px solid #1E2733">
+<div style="flex:1;padding:32px 0"><div style="font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;color:{{accent}}">9.05</div><div style="font-size:14px;color:#A9B3C1">CGPA, B.Tech AI &amp; ML</div></div>
+<div style="flex:1;padding:32px 0"><div style="font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;color:{{accent}}">Top 5</div><div style="font-size:14px;color:#A9B3C1">DCG Hackathon, DTU</div></div>
+<div style="flex:1;padding:32px 0"><div style="font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;color:{{accent}}">Top 10</div><div style="font-size:14px;color:#A9B3C1">AceHack 3.0</div></div>
+<div style="flex:1;padding:32px 0"><div style="font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;color:{{accent}}">6 mo</div><div style="font-size:14px;color:#A9B3C1">MERN internship at Leadbug</div></div>
+</section>
+
+<div style="overflow:hidden;white-space:nowrap;margin-top:60px;padding:20px 0;position:relative;z-index:1"><div class="track" style="font-family:'Space Grotesk',sans-serif;font-size:84px;font-weight:700;letter-spacing:-0.02em;-webkit-text-stroke:1.5px #A8D8F8;color:transparent"><span>MERN STACK &nbsp;/&nbsp; MACHINE LEARNING &nbsp;/&nbsp; LLMs &amp; RAG &nbsp;/&nbsp; FASTAPI &nbsp;/&nbsp; </span><span>MERN STACK &nbsp;/&nbsp; MACHINE LEARNING &nbsp;/&nbsp; LLMs &amp; RAG &nbsp;/&nbsp; FASTAPI &nbsp;/&nbsp; </span></div></div>
+<section id="work" style="padding:120px 80px 40px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px">
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:56px;letter-spacing:-0.02em">Selected work</h2>
+<div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#A9B3C1">03 projects</div>
+</div>
+
+<div style="display:grid;grid-template-columns:1.4fr 1fr;gap:24px">
+<article style="grid-row:span 2;background:#121922;border:1px solid #2A3340;border-radius:28px;padding:44px;display:flex;flex-direction:column;gap:24px;min-height:560px">
+<div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:13px;color:{{violet}}"><span>01 / AI PLATFORM</span><span>2026</span></div>
+<h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:44px;line-height:1.05">SkillForge AI</h3>
+<p style="margin:0;color:#A9B3C1;font-size:17px;line-height:1.6;max-width:520px">Career intelligence and ATS scoring: Sentence-BERT matching, a RAG career coach with citations, and a live voice and video mock interviewer with face-count proctoring.</p>
+<div style="flex:1;border:1px dashed #2A3340;border-radius:18px;display:flex;align-items:center;justify-content:center;color:#6B7686;font-family:'JetBrains Mono',monospace;font-size:13px">[ ATS SCORE DASHBOARD SCREENSHOT ]</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:12px">
+<span style="padding:8px 14px;border-radius:999px;background:#1B2430">FastAPI</span><span style="padding:8px 14px;border-radius:999px;background:#1B2430">Sentence-BERT</span><span style="padding:8px 14px;border-radius:999px;background:#1B2430">RAG</span><span style="padding:8px 14px;border-radius:999px;background:#1B2430">React</span>
+</div>
+<div style="display:flex;gap:24px;font-weight:500"><a href="#">Live demo →</a><a href="#">GitHub →</a></div>
+</article>
+
+<article style="background:linear-gradient(135deg,#D3EBFC,#A8D8F8);color:#0A0E13;border-radius:28px;padding:36px;display:flex;flex-direction:column;gap:16px;min-height:268px">
+<div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:13px"><span>02 / SALES CRM</span><span>2026</span></div>
+<h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:34px">Leadbug</h3>
+<p style="margin:0;font-size:16px;line-height:1.5">End-to-end WhatsApp campaign system: templates, automated sequences, execution and analytics.</p>
+<div style="margin-top:auto;font-family:'JetBrains Mono',monospace;font-size:12px">MongoDB · Express · React · Node</div>
+<a href="#" style="color:#0A0E13;font-weight:500">Live demo →</a>
+</article>
+
+<article style="background:#121922;border:1px solid #2A3340;border-radius:28px;padding:36px;display:flex;flex-direction:column;gap:16px;min-height:268px">
+<div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:13px;color:{{accent}}"><span>03 / AGRI-TECH ML</span><span>2025</span></div>
+<h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:34px">Agrosmart</h3>
+<p style="margin:0;font-size:16px;line-height:1.5;color:#A9B3C1">AI farming assistant recommending crops, fertilizer and weather-based advice.</p>
+<div style="margin-top:auto;font-family:'JetBrains Mono',monospace;font-size:12px;color:#A9B3C1">React · Flask · scikit-learn</div>
+<a href="#" style="font-weight:500">GitHub →</a>
+</article>
+</div>
+</section>
+
+<section id="about" style="padding:100px 80px 40px;display:grid;grid-template-columns:1fr 1fr;gap:24px">
+<div style="background:#121922;border:1px solid #2A3340;border-radius:28px;padding:44px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:{{accent}};margin-bottom:20px">EXPERIENCE</div>
+<h3 style="margin:0 0 6px;font-family:'Space Grotesk',sans-serif;font-size:30px">Full Stack Developer Intern</h3>
+<div style="color:#A9B3C1;margin-bottom:20px">Leadbug Tech &amp; Advertising · Apr – Sep 2026 · Remote</div>
+<p style="margin:0;line-height:1.6;color:#A9B3C1">Built MERN features for a lead-generation and WhatsApp CRM, shipped JWT-secured REST APIs, and tuned database queries in an agile startup team.</p>
+</div>
+<div style="background:#121922;border:1px solid #2A3340;border-radius:28px;padding:44px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:{{violet}};margin-bottom:20px">HACKATHONS</div>
+<div style="display:flex;flex-direction:column;gap:22px">
+<div><div style="font-family:'Space Grotesk',sans-serif;font-size:24px">TeleMed · Top 5, DCG Hackathon</div><div style="color:#A9B3C1;margin-top:4px">Remote consultations for rural patients</div></div>
+<div><div style="font-family:'Space Grotesk',sans-serif;font-size:24px">Nyayadheesh · Top 10, AceHack 3.0</div><div style="color:#A9B3C1;margin-top:4px">AI-powered legal aid platform</div></div>
+</div>
+</div>
+</section>
+
+<section id="skills" style="padding:100px 0 60px">
+<h2 style="margin:0 80px 40px;font-family:'Space Grotesk',sans-serif;font-size:56px;letter-spacing:-0.02em">Toolkit</h2>
+<div style="display:flex;gap:14px;padding:0 80px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:15px">
+<span style="padding:14px 24px;border-radius:999px;border:1px solid {{accent}};color:{{accent}}">React.js</span>
+<span style="padding:14px 24px;border-radius:999px;border:1px solid {{accent}};color:{{accent}}">Node.js</span>
+<span style="padding:14px 24px;border-radius:999px;border:1px solid {{accent}};color:{{accent}}">Express.js</span>
+<span style="padding:14px 24px;border-radius:999px;border:1px solid {{accent}};color:{{accent}}">MongoDB</span>
+<span style="padding:14px 24px;border-radius:999px;border:1px solid {{violet}};color:{{violet}}">Python</span>
+<span style="padding:14px 24px;border-radius:999px;border:1px solid {{violet}};color:{{violet}}">scikit-learn</span>
+<span style="padding:14px 24px;border-radius:999px;border:1px solid {{violet}};color:{{violet}}">NLP</span>
+<span style="padding:14px 24px;border-radius:999px;border:1px solid {{violet}};color:{{violet}}">LLMs</span>
+<span style="padding:14px 24px;border-radius:999px;border:1px solid {{violet}};color:{{violet}}">RAG</span>
+<span style="padding:14px 24px;border-radius:999px;border:1px solid #3A4656">FastAPI</span>
+<span style="padding:14px 24px;border-radius:999px;border:1px solid #3A4656">Flask</span>
+<span style="padding:14px 24px;border-radius:999px;border:1px solid #3A4656">Tailwind CSS</span>
+<span style="padding:14px 24px;border-radius:999px;border:1px solid #3A4656">C++</span>
+<span style="padding:14px 24px;border-radius:999px;border:1px solid #3A4656">SQL</span>
+<span style="padding:14px 24px;border-radius:999px;border:1px solid #3A4656">Git &amp; GitHub</span>
+</div>
+</section>
+
+<section id="contact" style="margin:60px 80px 0;padding:90px 60px;background:{{violet}};color:#0A0E13;border-radius:36px;text-align:center">
+<h2 style="margin:0 0 20px;font-family:'Space Grotesk',sans-serif;font-size:80px;line-height:1;letter-spacing:-0.03em">Let's build something smart.</h2>
+<p style="margin:0 0 36px;font-size:19px">Open to internships and startup roles in full-stack and AI.</p>
+<a href="mailto:saiyamrajput71@gmail.com" style="display:inline-block;padding:18px 40px;background:#0A0E13;color:#fff;border-radius:999px;font-weight:500">saiyamrajput71@gmail.com</a>
+</section>
+
+<footer style="display:flex;justify-content:space-between;padding:40px 80px;color:#A9B3C1;font-size:14px">
+<span>© 2026 Saiyam Rajput</span><span style="display:flex;gap:28px"><a href="#">GitHub</a><a href="#">LinkedIn</a></span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#A8D8F8"},"violet":{"editor":"color","default":"#9B8CFF"},"$preview":{"width":1440,"height":2480}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#A8D8F8', violet: this.props.violet ?? '#9B8CFF' };
+}
+}
+</script>
+</body>
+</html>

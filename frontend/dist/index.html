@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" id="theme-color" content="#f6f5f1" />
+    <script>
+      (function () {
+        var t = null;
+        try {
+          t = localStorage.getItem('sr-theme');
+        } catch (e) {}
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.classList.add('js');
+        var m = document.getElementById('theme-color');
+        if (m) m.setAttribute('content', t === 'dark' ? '#161310' : '#f6f5f1');
+      })();
+    </script>
+    <title>Saiyam Rajput — AI, GenAI &amp; Full-Stack Developer</title>
+    <meta
+      name="description"
+      content="Saiyam Rajput builds production AI agents, RAG pipelines, GenAI apps, FastAPI ML backends, and scalable full-stack SaaS products — plus tech growth reels on @crackitwithsam71."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231a1712'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' fill='%23e0682e' text-anchor='middle'%3Esr%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/assets/index-C3hsMoja.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-ByZOVd24.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
