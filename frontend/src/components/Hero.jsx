@@ -65,13 +65,13 @@ export default function Hero({ stats = [] }) {
         <p className="mono">Hi, I&rsquo;m Saiyam Rajput &mdash;</p>
         <h1>
           <span className="line-mask">
-            <span className="line-inner">I engineer GenAI,</span>
+            <span className="line-inner">I engineer &amp; build</span>
           </span>{' '}
           <span className="line-mask">
-            <span className="line-inner">SaaS &amp; full-stack</span>
+            <span className="line-inner">GenAI, SaaS &amp; full-stack</span>
           </span>{' '}
           <span className="line-mask">
-            <span className="line-inner accent-line">systems end to end.</span>
+            <span className="line-inner accent-line">systems &amp; automations that run your business.</span>
           </span>
         </h1>
         <p className="lede">
