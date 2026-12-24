@@ -154,16 +154,22 @@ export function useRevealObserver(triggerKey) {
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
             entry.target.classList.add('in');
             io.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -6% 0px' }
+      { threshold: 0, rootMargin: '0px 0px 80px 0px' }
     );
 
-    revealEls.forEach((el) => io.observe(el));
+    revealEls.forEach((el) => {
+      if (el.getBoundingClientRect().top < window.innerHeight) {
+        el.classList.add('in');
+      } else {
+        io.observe(el);
+      }
+    });
     return () => io.disconnect();
   }, [triggerKey]);
 }
