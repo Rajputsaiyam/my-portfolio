@@ -25,7 +25,7 @@ import {
 const SECTION_IDS = ['work', 'services', 'process', 'faq'];
 
 export default function App() {
-  useTheme();
+  const { theme, toggleTheme } = useTheme();
   const { progress, showBackTop } = useScrollProgress();
   const activeId = useActiveSection(SECTION_IDS);
   useRevealObserver(0);
@@ -39,7 +39,7 @@ export default function App() {
         <span id="progress-bar" style={{ transform: `scaleX(${progress})` }} />
       </div>
 
-      <Navbar activeId={activeId} />
+      <Navbar activeId={activeId} theme={theme} onToggleTheme={toggleTheme} />
 
       <main id="top">
         <Hero stats={fallbackContent.stats} />
