@@ -20,7 +20,7 @@ export function useTheme() {
     if (animate && !reduced) {
       root.classList.add('theme-anim');
       window.setTimeout(() => root.classList.remove('theme-anim'), 500);
-    }
+    }//
     root.setAttribute('data-theme', nextTheme);
     const meta = document.getElementById('theme-color');
     if (meta) {
