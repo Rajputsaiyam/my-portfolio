@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 
 const desktopNavItems = [
   { id: 'work', label: 'Work' },
@@ -18,7 +18,11 @@ const mobileNavItems = [
 
 export default function Navbar({ activeId, theme, onToggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef(null);
+  const toggleBtnRef = useRef(null);
   const isDark = theme === 'dark';
+
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   useEffect(() => {
     const onResize = () => {
@@ -28,9 +32,33 @@ export default function Navbar({ activeId, theme, onToggleTheme }) {
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+        toggleBtnRef.current?.focus();
+      }
+    };
+
+    const onPointerDown = (e) => {
+      if (headerRef.current && !headerRef.current.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown);
+    };
+  }, [menuOpen]);
+
   return (
-    <header className="nav">
-      <a className="brand" href="#top" onClick={() => setMenuOpen(false)}>
+    <header ref={headerRef} className="nav">
+      <a className="brand" href="#top" onClick={closeMenu}>
         sr<span className="accent">.</span> freelance
       </a>
 
@@ -66,8 +94,9 @@ export default function Navbar({ activeId, theme, onToggleTheme }) {
         </button>
 
         <button
+          ref={toggleBtnRef}
           type="button"
-          className="hamburger-btn"
+          className={`hamburger-btn${menuOpen ? ' is-open' : ''}`}
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={menuOpen}
           aria-controls="mobile-nav-menu"
@@ -84,7 +113,7 @@ export default function Navbar({ activeId, theme, onToggleTheme }) {
           )}
         </button>
 
-        <a className="nav-cta" href="#enquiry">
+        <a className="nav-cta" href="#enquiry" onClick={closeMenu}>
           Start a project
         </a>
       </nav>
@@ -97,7 +126,7 @@ export default function Navbar({ activeId, theme, onToggleTheme }) {
               href={`#${item.id}`}
               role="menuitem"
               className={`mobile-menu-link${activeId === item.id ? ' active' : ''}`}
-              onClick={() => setMenuOpen(false)}
+              onClick={closeMenu}
             >
               <span>{item.label}</span>
               <span className="mono accent">&rarr;</span>
