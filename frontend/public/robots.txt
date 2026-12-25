@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://my-portfolio-navy-nine-29.vercel.app/sitemap.xml
