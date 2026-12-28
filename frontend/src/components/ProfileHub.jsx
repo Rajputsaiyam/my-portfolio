@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 const PILLARS = [
   {
@@ -36,11 +36,48 @@ const PILLARS = [
 ];
 
 export default function ProfileHub() {
-  const [activeId, setActiveId] = useState('genai');
-  const active = PILLARS.find((p) => p.id === activeId) || PILLARS[0];
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [spot, setSpot] = useState({ x: 50, y: 30, active: false });
+
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (paused || reduced) return undefined;
+
+    const timer = window.setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % PILLARS.length);
+    }, 3200);
+
+    return () => window.clearInterval(timer);
+  }, [paused]);
+
+  const active = PILLARS[activeIdx] || PILLARS[0];
+
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = Math.round(((e.clientX - rect.left) / rect.width) * 100);
+    const y = Math.round(((e.clientY - rect.top) / rect.height) * 100);
+    setSpot({ x, y, active: true });
+  };
 
   return (
-    <aside className="bento-hub" aria-label="Developer profile and capabilities">
+    <aside
+      className="bento-hub"
+      aria-label="Developer profile and capabilities"
+      style={{
+        '--mx': `${spot.x}%`,
+        '--my': `${spot.y}%`,
+        '--spot-op': spot.active ? 1 : 0,
+      }}
+      onMouseMove={handleMouseMove}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => {
+        setPaused(false);
+        setSpot((prev) => ({ ...prev, active: false }));
+      }}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
       {/* Top: Portrait + Live Animated Signal Header */}
       <div className="bento-top">
         <div className="bento-avatar-wrap">
@@ -74,10 +111,10 @@ export default function ProfileHub() {
         </div>
       </div>
 
-      {/* Middle: Clean 2x2 Interactive Bento Grid (no overlap) */}
+      {/* Middle: Clean 2x2 Animated Interactive Bento Grid */}
       <div className="bento-grid" role="tablist" aria-label="Core capabilities">
-        {PILLARS.map((item) => {
-          const isActive = item.id === activeId;
+        {PILLARS.map((item, idx) => {
+          const isActive = idx === activeIdx;
           return (
             <button
               key={item.id}
@@ -85,9 +122,9 @@ export default function ProfileHub() {
               role="tab"
               aria-selected={isActive}
               className={`bento-tile${isActive ? ' active' : ''}`}
-              onMouseEnter={() => setActiveId(item.id)}
-              onFocus={() => setActiveId(item.id)}
-              onClick={() => setActiveId(item.id)}
+              onMouseEnter={() => setActiveIdx(idx)}
+              onFocus={() => setActiveIdx(idx)}
+              onClick={() => setActiveIdx(idx)}
             >
               <div className="bento-tile-head mono">
                 <span className="bento-tile-code">{item.code}</span>
@@ -95,14 +132,15 @@ export default function ProfileHub() {
               </div>
               <strong className="bento-tile-title">{item.title}</strong>
               <span className="bento-tile-stack mono">{item.stack}</span>
+              {isActive && !paused && <span key={active.id} className="bento-tile-progress" aria-hidden="true" />}
             </button>
           );
         })}
       </div>
 
-      {/* Bottom: Active Capability Readout + API Status */}
+      {/* Bottom: Animated Capability Readout + Status */}
       <div className="bento-footer">
-        <p className="bento-detail">
+        <p key={active.id} className="bento-detail bento-detail-anim">
           <span className="mono accent">[{active.title}]</span> {active.detail}
         </p>
         <div className="bento-status-row mono">

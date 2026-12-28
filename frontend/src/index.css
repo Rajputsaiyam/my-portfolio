@@ -653,6 +653,8 @@ html.js .line-mask:nth-child(3) .line-inner {
 
 /* hero bento identity hub */
 .bento-hub {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   border: 1px solid var(--line);
   background: var(--surface);
@@ -663,6 +665,21 @@ html.js .line-mask:nth-child(3) .line-inner {
   gap: 14px;
   box-shadow: var(--shadow);
   transition: border-color .3s var(--ease)
+}
+
+.bento-hub::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--spot-op, 0);
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 30%), rgba(224, 104, 46, 0.12), transparent 70%);
+  transition: opacity .35s var(--ease)
+}
+
+.bento-hub > * {
+  position: relative;
+  z-index: 1
 }
 
 .bento-hub:hover {
@@ -820,6 +837,8 @@ html.js .line-mask:nth-child(3) .line-inner {
 }
 
 .bento-tile {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -831,7 +850,27 @@ html.js .line-mask:nth-child(3) .line-inner {
   color: var(--ink);
   cursor: pointer;
   text-align: left;
-  transition: border-color .25s var(--ease), background-color .25s var(--ease), transform .25s var(--ease)
+  transition: border-color .25s var(--ease), background-color .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease)
+}
+
+.bento-tile-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+  animation: bento-progress 3.2s linear forwards
+}
+
+@keyframes bento-progress {
+  from {
+    transform: scaleX(0)
+  }
+  to {
+    transform: scaleX(1)
+  }
 }
 
 .bento-tile:hover,
@@ -889,6 +928,21 @@ html.js .line-mask:nth-child(3) .line-inner {
   color: var(--ink);
   min-height: 2.6em;
   line-height: 1.45
+}
+
+.bento-detail-anim {
+  animation: bento-fade-up .38s var(--ease) both
+}
+
+@keyframes bento-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px)
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0)
+  }
 }
 
 .bento-status-row {
