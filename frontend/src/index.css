@@ -401,7 +401,6 @@ main {
   display: none
 }
 
-.mobile-only-theme,
 .hamburger-btn,
 .mobile-menu {
   display: none
@@ -1993,7 +1992,6 @@ html.js .bento-hub {
     display: none
   }
 
-  .mobile-only-theme,
   .hamburger-btn {
     display: inline-flex;
     touch-action: manipulation
@@ -2063,7 +2061,7 @@ html.js .bento-hub {
     gap: 5px
   }
 
-  .mobile-only-theme,
+  .theme-toggle,
   .hamburger-btn {
     width: 34px;
     height: 34px;

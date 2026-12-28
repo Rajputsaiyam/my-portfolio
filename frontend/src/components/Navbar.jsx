@@ -79,7 +79,7 @@ export default function Navbar({ activeId, theme, onToggleTheme }) {
 
         <button
           type="button"
-          className="theme-toggle mobile-only-theme mono"
+          className="theme-toggle mono"
           aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
           aria-pressed={isDark}
           onClick={onToggleTheme}
