@@ -6,7 +6,7 @@ const AVAIL_PHRASES = [
   'AI, SaaS & product builds',
   'GenAI & RAG pipelines',
   'full-stack MERN apps',
-  'CRM & WhatsApp automation',
+  'CRM & WhatsApp flows',
 ];
 
 function AvailTyping() {
