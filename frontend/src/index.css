@@ -2650,21 +2650,84 @@ footer.site-footer {
 @media (max-width:520px) {
   footer.site-footer {
     margin-top: 52px;
-    padding-bottom: 36px
+    padding-bottom: 100px
   }
 
-  .footer-grid {
-    grid-template-columns: 1fr;
-    gap: 24px
+  .footer-cta-card {
+    padding: 22px 18px;
+    gap: 18px
   }
 
   .footer-cta-actions {
-    width: 100%
+    width: 100%;
+    gap: 10px
   }
 
   .footer-cta-actions .btn {
-    flex: 1 1 auto;
-    justify-content: center
+    flex: 1 1 0;
+    justify-content: center;
+    padding: 10px 12px;
+    font-size: .86rem;
+    min-height: 44px
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1.15fr;
+    gap: 24px 16px;
+    margin-top: 32px;
+    padding-bottom: 24px
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line)
+  }
+
+  .footer-logo {
+    font-size: 1.3rem
+  }
+
+  .footer-tagline {
+    font-size: .86rem;
+    margin-bottom: 14px
+  }
+
+  .footer-email-row {
+    gap: 8px
+  }
+
+  .footer-email-link {
+    font-size: .72rem
+  }
+
+  .footer-col-title {
+    margin-bottom: 10px;
+    font-size: .7rem
+  }
+
+  .footer-col ul {
+    gap: 4px
+  }
+
+  .footer-col a {
+    font-size: .84rem;
+    padding: 3px 0;
+    line-height: 1.35
+  }
+
+  .footer-wordmark {
+    margin: 22px 0 14px;
+    font-size: clamp(2rem, 10vw, 3.2rem)
+  }
+
+  .footer-bottom {
+    justify-content: center;
+    text-align: center;
+    padding-top: 14px;
+    padding-right: 52px;
+    font-size: .68rem;
+    line-height: 1.5
   }
 }
 
