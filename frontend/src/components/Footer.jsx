@@ -18,7 +18,7 @@ export default function Footer() {
           Instagram (@crackitwithsam71)
         </a>{' '}
         &middot; <a href="mailto:saiyamrajput71@gmail.com">saiyamrajput71@gmail.com</a> &middot;{' '}
-        <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+        <a href="/Aiml_resume.pdf" target="_blank" rel="noopener noreferrer">
           Resume
         </a>{' '}
         &middot;{' '}

@@ -100,7 +100,7 @@ export default function Hero({ stats = [] }) {
           </a>
           <a
             className="btn"
-            href="/resume.pdf"
+            href="/Aiml_resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
             download="Saiyam_Rajput_AIML_Resume_v8.pdf"

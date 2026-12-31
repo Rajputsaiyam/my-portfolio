@@ -30,7 +30,7 @@ A modern, high-performance **React.js** portfolio web application built with **V
 ```
 my-portfolio/
 ├── public/
-│   └── resume.pdf             # Saiyam's actual resume
+│   └── Aiml_resume.pdf        # Saiyam's actual resume
 ├── src/
 │   ├── components/
 │   │   ├── Navbar.jsx         # Header brand, nav links, hire button & mobile toggle
