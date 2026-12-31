@@ -2704,15 +2704,17 @@ footer.site-footer {
 
   .footer-cta-actions {
     width: 100%;
-    gap: 10px
+    gap: 8px;
+    flex-wrap: nowrap
   }
 
   .footer-cta-actions .btn {
-    flex: 1 1 0;
+    flex: 1 1 auto;
     justify-content: center;
-    padding: 10px 12px;
-    font-size: .86rem;
-    min-height: 44px
+    padding: 10px 10px;
+    font-size: .8rem;
+    min-height: 44px;
+    white-space: nowrap
   }
 
   .footer-grid {
