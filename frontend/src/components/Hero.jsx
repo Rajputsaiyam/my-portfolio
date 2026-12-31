@@ -1,6 +1,53 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { CALENDLY_URL } from '../config/booking';
 import ProfileHub from './ProfileHub';
+
+const AVAIL_PHRASES = [
+  'AI, SaaS & product builds',
+  'GenAI & RAG pipelines',
+  'full-stack MERN apps',
+  'CRM & WhatsApp automation',
+];
+
+function AvailTyping() {
+  const [phraseIdx, setPhraseIdx] = useState(0);
+  const [charCount, setCharCount] = useState(AVAIL_PHRASES[0].length);
+  const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return undefined;
+
+    const current = AVAIL_PHRASES[phraseIdx];
+    let delay = deleting ? 32 : 55;
+
+    if (!deleting && charCount === current.length) {
+      delay = 1600;
+    } else if (deleting && charCount === 0) {
+      delay = 280;
+    }
+
+    const id = window.setTimeout(() => {
+      if (!deleting && charCount === current.length) {
+        setDeleting(true);
+      } else if (deleting && charCount === 0) {
+        setDeleting(false);
+        setPhraseIdx((prev) => (prev + 1) % AVAIL_PHRASES.length);
+      } else {
+        setCharCount((prev) => prev + (deleting ? -1 : 1));
+      }
+    }, delay);
+
+    return () => window.clearTimeout(id);
+  }, [phraseIdx, charCount, deleting]);
+
+  return (
+    <span className="avail-typing">
+      {AVAIL_PHRASES[phraseIdx].slice(0, charCount)}
+      <span className="avail-cursor" aria-hidden="true" />
+    </span>
+  );
+}
 
 function StatValue({ stat }) {
   const ref = useRef(null);
@@ -60,7 +107,7 @@ export default function Hero({ stats = [] }) {
     <section className="hero reveal">
       <div className="hero-copy">
         <p className="mono avail">
-          <span className="dot" aria-hidden="true" /> available for AI, SaaS &amp; product builds
+          <span className="dot" aria-hidden="true" /> available for <AvailTyping />
         </p>
         <p className="mono">Hi, I&rsquo;m Saiyam Rajput &mdash;</p>
         <h1>

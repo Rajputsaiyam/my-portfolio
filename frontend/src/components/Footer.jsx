@@ -103,8 +103,9 @@ export default function Footer() {
                 href="https://www.instagram.com/crackitwithsam71/"
                 target="_blank"
                 rel="noopener noreferrer"
+                title="Instagram (@crackitwithsam71)"
               >
-                Instagram (@crackitwithsam71) <span aria-hidden="true">↗</span>
+                Instagram <span aria-hidden="true">↗</span>
               </a>
             </li>
             <li>

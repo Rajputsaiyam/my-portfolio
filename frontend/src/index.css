@@ -529,6 +529,27 @@ html.js .line-mask:nth-child(3) .line-inner {
   margin: 14px 0 4px
 }
 
+.avail-typing {
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent)
+}
+
+.avail-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 3px;
+  background: var(--accent);
+  border-radius: 1px;
+  animation: avail-blink .9s steps(1, end) infinite
+}
+
+@keyframes avail-blink {
+  0%, 49% { opacity: 1 }
+  50%, 100% { opacity: 0 }
+}
+
 .hero-keywords span {
   position: relative;
   overflow: hidden;
@@ -2650,7 +2671,7 @@ footer.site-footer {
 @media (max-width:520px) {
   footer.site-footer {
     margin-top: 52px;
-    padding-bottom: 100px
+    padding-bottom: 52px
   }
 
   .footer-cta-card {
